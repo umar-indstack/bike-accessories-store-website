@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CycleGear | Premium Bike Accessories Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #ffffff;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: opacity 0.3s;
+}
+
+.nav-menu a:hover {
+  opacity: 0.8;
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 15px 40px;
+  background: white;
+  color: #667eea;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Categories */
+.categories {
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.category-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.category-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.category-card p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Products */
+.products {
+  padding: 80px 20px;
+  background: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: #f0f0f0;
+}
+
+.product-info {
+  padding: 25px;
+}
+
+.product-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.product-description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.product-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.add-to-cart {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.add-to-cart:hover {
+  opacity: 0.9;
+}
+
+/* Features */
+.features {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-item {
+  text-align: center;
+}
+
+.feature-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.feature-item h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.feature-item p {
+  opacity: 0.9;
+  font-size: 15px;
+}
+
+/* Footer */
+footer {
+  background: #1a1a1a;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 2;
+  display: block;
+}
+
+.footer-section a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+  
+  .hero h1 {
+    font-size: 36px;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">🚴 CycleGear</div>
+    <ul class="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="cart-icon">
+      🛒
+      <span class="cart-badge">3</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <h1>Premium Bike Accessories</h1>
+  <p>Gear up for your next adventure with quality accessories</p>
+  <a href="#products" class="cta-button">Shop Now</a>
+</section>
+
+<section class="categories" id="categories">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon">🛡️</div>
+        <h3>Safety Gear</h3>
+        <p>Helmets, pads, and protective equipment</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🎒</div>
+        <h3>Bags & Storage</h3>
+        <p>Backpacks, panniers, and bike bags</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">💡</div>
+        <h3>Lights & Electronics</h3>
+        <p>LED lights, GPS, and bike computers</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🔧</div>
+        <h3>Tools & Maintenance</h3>
+        <p>Repair kits, pumps, and tools</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🚴</div>
+        <h3>Comfort & Fit</h3>
+        <p>Seats, grips, and ergonomic accessories</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🎨</div>
+        <h3>Customization</h3>
+        <p>Decals, stickers, and personalization</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="https://at.alpinestars.com/cdn/shop/files/2024_Spring_VectorTechZealHelmet_3200x2000-03.jpg?v=1711013823&width=3000" alt="Bike Helmet" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">Pro Safety Helmet</h3>
+          <p class="product-description">Lightweight, ventilated helmet with MIPS technology</p>
+          <div class="product-price">₹2,499</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://i5.walmartimages.com/seo/DISEN-Bike-Turn-Signals-Light-100LM-5-in-1-Smart-Bright-Bike-Rear-Tail-Lamp-IPX2-USB-Charge-Waterproof-Safety-Cycle-Night-Light_391b78a9-66f3-42e9-b48e-d12e9ae9b117.d10eddf8a0b6e1bb3622a0dd5d903822.jpeg" alt="Bike Light" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">LED Bike Light Set</h3>
+          <p class="product-description">Ultra-bright front and rear LED lights with USB charging</p>
+          <div class="product-price">₹899</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/5b4544e485ede17941bc95fc/1746680104884-B6RMAS2I978FANEUYXO4/ortlieb-sport-roller-classic.jpg" alt="Bike Bag" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">Waterproof Pannier Bag</h3>
+          <p class="product-description">Spacious 20L waterproof bag for touring and commuting</p>
+          <div class="product-price">₹1,799</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/61SSkPIF0hL._AC_UF350,350_QL80_.jpg" alt="Bike Pump" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">Portable Air Pump</h3>
+          <p class="product-description">Compact mini pump with pressure gauge</p>
+          <div class="product-price">₹649</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/91gKGYlESDL._AC_UF350,350_QL80_.jpg" alt="Bike Lock" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">Heavy Duty U-Lock</h3>
+          <p class="product-description">Anti-theft steel lock with mounting bracket</p>
+          <div class="product-price">₹1,299</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://cdn.prod.website-files.com/64fb705e4112db5a746cda56/664a0f32de78be2020e5e102_v2-c75fm-83y5i.jpeg" alt="Bike Computer" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">GPS Bike Computer</h3>
+          <p class="product-description">Wireless GPS tracker with smartphone connectivity</p>
+          <div class="product-price">₹4,999</div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Free Shipping</h3>
+        <p>On orders above ₹1,000</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">↩️</div>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <h3>Quality Guaranteed</h3>
+        <p>Premium products only</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <h3>Secure Payment</h3>
+        <p>Multiple payment options</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About CycleGear</h3>
+      <p>Your trusted source for premium bike accessories. We're passionate about cycling and committed to providing the best gear for your adventures.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div class="footer-section">
+      <h3>Customer Service</h3>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>Email: info@cyclegear.in</p>
+      <p>Phone: +91 XXXXXXXXXX</p>
+      <p>Address: Mumbai, Maharashtra</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 CycleGear. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
